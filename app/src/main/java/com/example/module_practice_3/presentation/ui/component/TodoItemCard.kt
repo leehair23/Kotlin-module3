@@ -8,6 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.module_practice_3.domain.model.TodoItem
+import androidx.compose.ui.platform.testTag
 
 @Composable
 fun TodoItemCard(
@@ -29,7 +30,8 @@ fun TodoItemCard(
         ) {
             Checkbox(
                 checked = item.isCompleted,
-                onCheckedChange = { onToggle(it) }
+                onCheckedChange = { onToggle(it) },
+                modifier = Modifier.testTag("checkbox_${item.id}")
             )
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
